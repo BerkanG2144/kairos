@@ -6,7 +6,7 @@ import type { Act, ByDay, DayTotals } from './types.ts'
 
 export const WEEKDAYS_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'] as const
 export const WEEKDAYS_MON_FIRST = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] as const
-export const WEEKDAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] as const
+const WEEKDAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] as const
 
 /** „Mittwoch, 18. November“ */
 export const longDayLabel = (d: Date): string => `${WEEKDAYS_LONG[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}`
@@ -68,7 +68,7 @@ export function weekLabel(monday: Date): { text: string; kw: number } {
 /** Deckkraft im Monatskalender: null unter 60 s, sonst 0.32 + 0.68·min(1, sek/4h). */
 
 /** Lernzeit eines Tages aus byDay. */
-export const learnedOn = (byDay: ByDay, d: Date): number => learned(byDay[dayKey(d)])
+const learnedOn = (byDay: ByDay, d: Date): number => learned(byDay[dayKey(d)])
 
 /** Gelernte Sekunden heute und in der laufenden Woche (Mo–So, inkl. heute). */
 export function todayAndWeek(byDay: ByDay, today: Date): { today: number; week: number } {

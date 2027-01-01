@@ -20,7 +20,7 @@ export const actById = (s: State, id: ActId | null): Act | undefined =>
  * Beendet den laufenden Timer zum Zeitpunkt `at` (s). Die Session landet im Monat
  * ihres Starts. Sessions < 1 s werden verworfen.
  */
-export function endRun(s: State, at: number, nowMs: number): State {
+function endRun(s: State, at: number, nowMs: number): State {
   const r = s.meta.run
   if (!r) return s
   const end = Math.max(r.t, at)

@@ -15,7 +15,7 @@ export const RANGES: { r: Range; label: string }[] = [
 ]
 export const isRange = (x: unknown): x is Range => RANGES.some((r) => r.r === x)
 
-export type ActStat = Item & { days: number }
+type ActStat = Item & { days: number }
 export type RangeStats = { items: ActStat[]; total: number; studyDays: number; avg: number }
 
 const isLearnDay = (m: DayTotals | undefined) => learned(m) >= LEARN_DAY_MIN_SEC

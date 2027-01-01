@@ -21,8 +21,6 @@ export type Tracked = {
   live: boolean
 }
 
-export { MERGE_GAP_SEC, MIN_BLOCK_SEC } from './sessions.ts'
-
 const clockMin = (sec: number): number => {
   const d = new Date(sec * 1000)
   return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60

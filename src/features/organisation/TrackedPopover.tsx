@@ -14,7 +14,7 @@ const wd = (sec: number) => WEEKDAYS_SHORT[new Date(sec * 1000).getDay()]
 const sameDay = (a: number, b: number) => new Date(a * 1000).toDateString() === new Date(b * 1000).toDateString()
 
 /** Zeitraum „Do 15:00 – 16:10“ bzw. über Mitternacht „Mi 23:40 – Do 00:20“. */
-export function trackedRange(t: Pick<Tracked, 'start' | 'end' | 'live'>): string {
+function trackedRange(t: Pick<Tracked, 'start' | 'end' | 'live'>): string {
   const end = t.live ? 'jetzt' : sameDay(t.start, t.end) ? hhmm(t.end) : `${wd(t.end)} ${hhmm(t.end)}`
   return `${wd(t.start)} ${hhmm(t.start)} – ${end}`
 }

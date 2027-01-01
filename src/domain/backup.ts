@@ -9,7 +9,7 @@ import { normalizeState } from './normalize.ts'
 import { dayKey, pad } from './time.ts'
 import type { State } from './types.ts'
 
-export type BackupFile = {
+type BackupFile = {
   app: 'lernzeit'
   format: 1
   schema: number

@@ -36,10 +36,10 @@ export function migrateExams(s: State, nowMs: number): State {
  * v2 → v3: nur neue, optionale Felder – vorhandene Daten bleiben unverändert gültig.
  * Eigene Version trotzdem, damit eine ältere App-Version ein v3-Backup als „neuer“ erkennt.
  */
-export const migrateTasks = (s: State): State => s
+const migrateTasks = (s: State): State => s
 
 /** v3 → v4: Notizen (n) und Icon (ic) an Plan-Items – nur neue, optionale Felder. */
-export const migrateNotes = (s: State): State => s
+const migrateNotes = (s: State): State => s
 
 /** v4 → v5: alte Palettenfarben → neue Farbe an gleicher Stelle; eigene Farben bleiben. */
 export function migrateColors(s: State, nowMs: number): State {
