@@ -6,8 +6,8 @@ bzw. `claude.use('user')` aufruft, ignorieren – das war nur Cloud-Sync der Cla
 
 ## Phase 1 – Funktionsgleicher Port
 
-Ziel: Berkan exportiert in der alten Datei ein Backup, importiert es in der neuen App und hat
-exakt denselben Stand. Erst dann wird die alte Datei abgelöst.
+Ziel: Backup in der alten Datei exportieren, in der neuen App importieren und
+exakt denselben Stand sehen. Erst dann wird die alte Datei abgelöst.
 
 ### Tracker (Startseite)
 - Fächer als Pills; „+“ legt ein Fach an (Farbe = erste unbenutzte aus der Palette). Gleicher Name
@@ -90,4 +90,3 @@ exakt denselben Stand. Erst dann wird die alte Datei abgelöst.
 ## Erledigt nach Phase 2
 - Ordner-Sicherung (Chrome/Edge Desktop): nach jeder Änderung `kairos-aktuell.json` + Tageskopie
   (30 Tage) in einen gewählten Ordner; Ordner-Handle in eigener Geräte-DB `kairos-device`.
-- Ideen, die Berkan noch einbringen will.
