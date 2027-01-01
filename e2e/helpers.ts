@@ -37,18 +37,28 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(sw).toBeLessThanOrEqual(cw)
 }
 
-/** Plan-Items direkt aus IndexedDB lesen. */
-export async function storedPlan(page: Page): Promise<{ id: string; title: string; d: string; t?: string; e?: string; g?: string }[]> {
+type StoredDoc = { p?: { id: string; title: string; d: string; t?: string; e?: string; g?: string }[] }
+
+/** Alle Dokumente direkt aus IndexedDB lesen. */
+async function storedDocs(page: Page): Promise<StoredDoc[]> {
   return page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((r) => {
       const q = indexedDB.open('lernzeit')
       q.onsuccess = () => r(q.result)
     })
-    const all = await new Promise<{ p?: unknown[] }[]>((r) => {
+    const all = await new Promise<StoredDoc[]>((r) => {
       const q = db.transaction('docs').objectStore('docs').getAll()
       q.onsuccess = () => r(q.result)
     })
     db.close()
-    return all.flatMap((d) => (d.p ?? []) as { id: string; title: string; d: string }[])
+    return all
   })
+}
+
+/** Plan-Items direkt aus IndexedDB lesen. */
+export const storedPlan = async (page: Page) => (await storedDocs(page)).flatMap((d) => d.p ?? [])
+
+/** Gespeichert wird asynchron: vor einem Neuladen warten, bis der Text in IndexedDB steht. */
+export async function expectStored(page: Page, text: string) {
+  await expect.poll(async () => JSON.stringify(await storedDocs(page))).toContain(text)
 }

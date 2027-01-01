@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { expectNoHorizontalScroll, freezeAt, importBackup, NOW } from './helpers.ts'
+import { expectNoHorizontalScroll, expectStored, freezeAt, importBackup, NOW } from './helpers.ts'
 
 // NOW = Mi, 18.11.2026 15:00
 const col = (page: Page, day: string) => page.locator(`[data-plan-day="${day}"]`)
@@ -86,8 +86,9 @@ test('Tasks anlegen, Timer am Task, verschieben, abhaken, bleibt nach Neuladen',
   await expect(blatt.getByTestId('task-time')).toHaveText('6m')
   await expect(page).toHaveTitle('Kairos')
 
+  await expectStored(page, '"done":true')
   await page.reload()
-  expect(await titles(col(page, '2026-11-18'))).toEqual(['Altklausur', 'Blatt 3']) // erledigt → unten
+  await expect.poll(() => titles(col(page, '2026-11-18'))).toEqual(['Altklausur', 'Blatt 3']) // erledigt → unten
   expect(await titles(col(page, '2026-11-19'))).toEqual(['Skript lesen'])
 })
 
@@ -119,10 +120,11 @@ test('Offene Tasks von gestern stehen am nächsten Tag oben', async ({ page }) =
   await add(page, '2026-11-19', '19.11.', 'Morgen geplant')
   await col(page, '2026-11-18').getByRole('checkbox', { name: 'Erledigt erledigt' }).click()
 
+  await expectStored(page, '"done":true')
   await page.clock.setSystemTime(new Date(NOW.getTime() + 24 * 3600_000))
   await page.reload()
   await expect(col(page, '2026-11-19')).toContainText('Heute')
-  expect(await titles(col(page, '2026-11-19'))).toEqual(['Offen', 'Morgen geplant'])
+  await expect.poll(() => titles(col(page, '2026-11-19'))).toEqual(['Offen', 'Morgen geplant'])
   expect(await titles(col(page, '2026-11-18'))).toEqual(['Erledigt'])
 })
 

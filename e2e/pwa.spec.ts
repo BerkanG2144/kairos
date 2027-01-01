@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { expectStored } from './helpers.ts'
 
 // Hier soll der Service Worker laufen (in den übrigen Specs ist er blockiert).
 test.use({ serviceWorkers: 'allow' })
@@ -34,6 +35,7 @@ test('App startet offline mit gespeicherten Daten', async ({ page, context }) =>
   await page.getByLabel('Neues Fach').fill('Physik')
   await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: 'Physik', exact: true })).toBeVisible()
+  await expectStored(page, 'Physik')
 
   await context.setOffline(true)
   await page.reload()
