@@ -23,7 +23,7 @@ const displayOrder = (s: State) => {
   return (a: Task, b: Task) => (a.id === run ? -1 : b.id === run ? 1 : byOrder(a, b))
 }
 
-export const newTaskId = (nowMs: number = Date.now()): string => 't' + nowMs.toString(36) + Math.random().toString(36).slice(2, 6)
+const newTaskId = (nowMs: number = Date.now()): string => 't' + nowMs.toString(36) + Math.random().toString(36).slice(2, 6)
 
 export function allTasks(s: State): Task[] {
   const out: Task[] = []

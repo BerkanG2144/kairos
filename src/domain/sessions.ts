@@ -20,12 +20,12 @@ export function addSpan(out: ByDay, a: ActId, t0: number, t1: number): void {
 }
 
 /** Gleiches Fach (und gleicher Task) mit höchstens so viel Lücke gehört zu einem Block. */
-export const MERGE_GAP_SEC = 60
+const MERGE_GAP_SEC = 60
 /**
  * Beendete Blöcke unter dieser Dauer sind „Rauschen“ und zählen nirgends (Kalender, Stunden,
  * Statistik, Task-Zeiten). Gespeichert bleiben sie trotzdem. Ein laufender Block zählt immer.
  */
-export const MIN_BLOCK_SEC = 5 * 60
+const MIN_BLOCK_SEC = 5 * 60
 
 /** Zusammenhängende Zeit eines Fachs (und Tasks): aus einer oder mehreren Sessions, ggf. inkl. laufendem Timer. */
 export type Block = {
@@ -80,7 +80,7 @@ function computeBlocks(state: State, now: number): Block[] {
 }
 
 /** Zählt der Block (lang genug oder läuft gerade)? */
-export const counts = (b: Block): boolean => b.live || b.end - b.start >= MIN_BLOCK_SEC
+const counts = (b: Block): boolean => b.live || b.end - b.start >= MIN_BLOCK_SEC
 
 /** Nur die zählenden Blöcke. */
 export const countedBlocks = (state: State, now: number): Block[] => blocks(state, now).filter(counts)

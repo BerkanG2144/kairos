@@ -16,9 +16,9 @@ export type EditorForm = {
 }
 
 /** Höchstzahl Termine einer Serie. */
-export const SERIES_MAX = 60
+const SERIES_MAX = 60
 /** Standard für „Wöchentlich bis“: +12 Wochen. */
-export const SERIES_DEFAULT_WEEKS = 12
+const SERIES_DEFAULT_WEEKS = 12
 
 export const isTimedType = (t: PlanType): boolean => t === 'block' || t === 'termin'
 

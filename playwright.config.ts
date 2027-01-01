@@ -18,7 +18,7 @@ export default defineConfig({
     // Ohne Animationen: Positionen sind sofort endgültig (Animation wird in home.spec.ts eigens geprüft).
     reducedMotion: 'reduce',
   },
-  // Nur Desktop – Kairos wird nicht fürs Handy entwickelt (siehe CLAUDE.md).
+  // Nur Desktop – Kairos wird nicht fürs Handy entwickelt.
   projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,

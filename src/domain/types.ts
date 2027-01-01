@@ -1,5 +1,5 @@
 /**
- * Datenmodell – kompatibel zum Legacy-Backup (siehe CLAUDE.md).
+ * Datenmodell – kompatibel zum Legacy-Backup.
  * Kurze Feldnamen (c, d, t, e, g, u) sind bewusst so, nicht umbenennen.
  */
 

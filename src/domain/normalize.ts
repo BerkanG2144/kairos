@@ -17,7 +17,7 @@ const TYPES: readonly PlanType[] = ['block', 'abgabe', 'klausur', 'termin']
 export type Normalized = { state: State; skipped: number }
 
 /** Sieht das Objekt wie ein State aus? (gleiche Prüfung wie Legacy-Import) */
-export function looksLikeState(x: unknown): x is Rec & { meta: Rec & { acts: unknown[] }; months: unknown } {
+function looksLikeState(x: unknown): x is Rec & { meta: Rec & { acts: unknown[] }; months: unknown } {
   return isObj(x) && isObj(x.meta) && Array.isArray(x.meta.acts) && isObj(x.months)
 }
 

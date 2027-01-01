@@ -29,7 +29,7 @@ type Fmt = { block: BlockTag; b: boolean; i: boolean; s: boolean; code: boolean;
 const NO_FMT: Fmt = { block: 'p', b: false, i: false, s: false, code: false, link: false, list: null, inPre: false }
 
 /** Wartezeit nach der letzten Eingabe bis zum Speichern. */
-export const NOTES_SAVE_DELAY_MS = 400
+const NOTES_SAVE_DELAY_MS = 400
 
 const exec = (cmd: string, val?: string): boolean => document.execCommand(cmd, false, val)
 const esc = (t: string): string => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
